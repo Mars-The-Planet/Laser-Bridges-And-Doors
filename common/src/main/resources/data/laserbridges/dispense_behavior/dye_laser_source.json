@@ -1,0 +1,11 @@
+[
+  {
+    "type": "laserbridges:dye_laser_source"
+  },
+  {
+    "type": "minecraft:equip_sulfur_cube"
+  },
+  {
+    "type": "minecraft:drop_item"
+  }
+]

@@ -28,4 +28,5 @@ public class Constants {
     public static final VoxelShape EAST_SHAPE = Block.box(0, 7.99999, 0, 16, 8, 16);
 
     public static final Logger LOG = LoggerFactory.getLogger(MOD_NAME);
+    public static final String DYE_LASER_SOURCE_BEHAVIOR_NAME = "dye_laser_source";
 }

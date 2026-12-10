@@ -191,7 +191,7 @@ public interface ISourceBlock {
 
     default void handleOnRemove(BlockState state, Level lvl, BlockPos pos) {
         if (!lvl.isClientSide()) {
-            lvl.playSound((Player)null, pos, SoundEvents.METAL_BREAK, SoundSource.BLOCKS, 0.3F, 0.5F);
+            lvl.playSound((Player)null, pos, SoundEvents.METAL.breakSound().get(), SoundSource.BLOCKS, 0.3F, 0.5F);
             generateBridge(lvl, 0, pos, state);
         }
     }

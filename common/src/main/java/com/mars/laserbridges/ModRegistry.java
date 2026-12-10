@@ -3,6 +3,8 @@ package com.mars.laserbridges;
 import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
 import com.mars.laserbridges.blocks.*;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.HashMap;
+import java.util.List;
 
 import static com.mars.laserbridges.Constants.*;
 import static com.mars.laserbridges.Constants.MOD_ID;
@@ -23,6 +26,14 @@ public class ModRegistry {
     public static final HashMap<String, Supplier<Block>> BLOCKS_REG = new HashMap<>();
     public static final HashMap<String, Supplier<BlockItem>> BLOCK_ITEMS_REG = new HashMap<>();
     public static final HashMap<String, Supplier<SoundEvent>> SOUND_EVENTS_REG = new HashMap<>();
+
+    public static final HashMap<String, Supplier<MapCodec<? extends DispenseBehavior>>> DISPENSE_BEHAVIOR_TYPES_REG = new HashMap<>();
+    public static final Supplier<MapCodec<? extends DispenseBehavior>> DYE_LASER_SOURCE_BEHAVIOR =
+            Suppliers.memoize(() -> DyeLaserSourceDispenseBehavior.CODEC);
+    public static final ResourceKey<List<DispenseBehavior>> DYE_LASER_SOURCE_KEY = ResourceKey.create(
+            Registries.DISPENSE_BEHAVIOR,
+            Identifier.fromNamespaceAndPath(Constants.MOD_ID, Constants.DYE_LASER_SOURCE_BEHAVIOR_NAME)
+    );
 
     // BLocks
     public static final Supplier<Block> BRIDGE_ATTACHED_SOURCE_BLOCK = Suppliers.memoize(() ->
@@ -82,6 +93,8 @@ public class ModRegistry {
         // Sound Events
         SOUND_EVENTS_REG.put(ON_NAME, SOUND_ON);
         SOUND_EVENTS_REG.put(OFF_NAME, SOUND_OFF);
+
+        DISPENSE_BEHAVIOR_TYPES_REG.put(DYE_LASER_SOURCE_BEHAVIOR_NAME, DYE_LASER_SOURCE_BEHAVIOR);
     }
 
     // Helper methods
