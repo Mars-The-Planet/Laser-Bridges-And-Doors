@@ -1,4 +1,4 @@
-package com.mars.laserbridges.blocks;
+package com.mars.laserbridges.blocks.laser;
 
 import com.mars.laserbridges.Constants;
 import com.mojang.serialization.MapCodec;
@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class LaserFenceBlock extends AbstractLaserBlock{
+public class LaserFenceBlock extends AbstractLaserBlock {
 
     public static final VoxelShape CEILING_X_SHAPE = Constants.CEILING_Z_SHAPE;
     public static final VoxelShape CEILING_Z_SHAPE = Constants.CEILING_X_SHAPE;

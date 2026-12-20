@@ -22,7 +22,7 @@ import java.util.List;
 
 import static com.mars.laserbridges.Constants.MOD_ID;
 import static com.mars.laserbridges.ModRegistry.*;
-import static com.mars.laserbridges.blocks.BridgeSourceBlock.COLOR;
+import static com.mars.laserbridges.blocks.ILaserGeneratingBlock.COLOR;
 
 @Mod(Constants.MOD_ID)
 public class LaserBridges {
@@ -70,6 +70,8 @@ public class LaserBridges {
             event.accept(FENCE_ATTACHED_SOURCE_BLOCK_ITEM.get());
             event.accept(BRIDGE_SOURCE_BLOCK.get());
             event.accept(FENCE_SOURCE_BLOCK.get());
+            event.accept(BRIDGE_ATTACHED_RECEIVER_BLOCK.get());
+            event.accept(FENCE_ATTACHED_RECEIVER_BLOCK.get());
         }
     }
 }
