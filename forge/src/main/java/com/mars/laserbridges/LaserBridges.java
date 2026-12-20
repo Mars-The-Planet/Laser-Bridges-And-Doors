@@ -1,6 +1,6 @@
 package com.mars.laserbridges;
 
-import com.mars.laserbridges.blocks.ISourceBlock;
+import com.mars.laserbridges.blocks.ILaserGeneratingBlock;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -87,7 +87,7 @@ public class LaserBridges {
             BLOCKS_REG.forEach((s, blockSupplier) -> event.register(List.of(new BlockTintSource() {
                 @Override
                 public int color(BlockState state) {
-                    DyeColor dye = DyeColor.byId(state.getValue(ISourceBlock.COLOR));
+                    DyeColor dye = DyeColor.byId(state.getValue(ILaserGeneratingBlock.COLOR));
                     return CommonColors.TEXTURE_TINT_COLORS.pick(dye);
                 }
 
@@ -98,7 +98,7 @@ public class LaserBridges {
 
                 @Override
                 public Set<Property<?>> relevantProperties() {
-                    return Set.of(ISourceBlock.COLOR);
+                    return Set.of(ILaserGeneratingBlock.COLOR);
                 }
             }), blockSupplier.get()));
         }
@@ -110,6 +110,8 @@ public class LaserBridges {
             event.accept(FENCE_ATTACHED_SOURCE_BLOCK_ITEM.get());
             event.accept(BRIDGE_SOURCE_BLOCK.get());
             event.accept(FENCE_SOURCE_BLOCK.get());
+            event.accept(BRIDGE_ATTACHED_RECEIVER_BLOCK.get());
+            event.accept(FENCE_ATTACHED_RECEIVER_BLOCK.get());
         }
     }
 }

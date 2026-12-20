@@ -1,6 +1,6 @@
 package com.mars.laserbridges;
 
-import com.mars.laserbridges.blocks.ISourceBlock;
+import com.mars.laserbridges.blocks.ILaserGeneratingBlock;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
@@ -29,7 +29,6 @@ import java.util.Set;
 
 import static com.mars.laserbridges.Constants.MOD_ID;
 import static com.mars.laserbridges.ModRegistry.*;
-import static com.mars.laserbridges.blocks.ISourceBlock.COLOR;
 
 public class LaserBridges implements ModInitializer, ClientModInitializer {
 
@@ -46,6 +45,9 @@ public class LaserBridges implements ModInitializer, ClientModInitializer {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(entries -> entries.accept(FENCE_ATTACHED_SOURCE_BLOCK.get()));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(entries -> entries.accept(BRIDGE_SOURCE_BLOCK.get()));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(entries -> entries.accept(FENCE_SOURCE_BLOCK.get()));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(entries -> entries.accept(BRIDGE_ATTACHED_RECEIVER_BLOCK.get()));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(entries -> entries.accept(FENCE_ATTACHED_RECEIVER_BLOCK.get()));
+
 
         ModRegistry.DISPENSE_BEHAVIOR_TYPES_REG.forEach((name, codecSupplier) ->
                 Registry.register(
@@ -79,7 +81,7 @@ public class LaserBridges implements ModInitializer, ClientModInitializer {
         BlockTintSource colorTintSource = new BlockTintSource() {
             @Override
             public int color(BlockState state) {
-                DyeColor dye = DyeColor.byId(state.getValue(ISourceBlock.COLOR));
+                DyeColor dye = DyeColor.byId(state.getValue(ILaserGeneratingBlock.COLOR));
                 return CommonColors.TEXTURE_TINT_COLORS.pick(dye);
             }
 
@@ -90,7 +92,7 @@ public class LaserBridges implements ModInitializer, ClientModInitializer {
 
             @Override
             public Set<Property<?>> relevantProperties() {
-                return Set.of(ISourceBlock.COLOR);
+                return Set.of(ILaserGeneratingBlock.COLOR);
             }
         };
 

@@ -1,16 +1,11 @@
-package com.mars.laserbridges.blocks;
+package com.mars.laserbridges.blocks.receiver;
 
 import com.mars.laserbridges.Constants;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import static com.mars.laserbridges.ModRegistry.LASER_FENCE_BLOCK;
-
-public class FenceAttachedSourceBlock extends AbstractAttachedSourceBlock{
-
+public class FenceAttachedReceiverBlock extends AbstractAttachedReceiverBlock {
     protected static final VoxelShape CEILING_X_SHAPE = Block.box(0, 14, 5, 16, 16, 11);
     protected static final VoxelShape CEILING_Z_SHAPE = Block.box(5, 14, 0, 11, 16, 16);
     protected static final VoxelShape CEILING_X_POWERED_SHAPE = Shapes.or(CEILING_X_SHAPE, Constants.CEILING_Z_SHAPE);
@@ -31,15 +26,8 @@ public class FenceAttachedSourceBlock extends AbstractAttachedSourceBlock{
     protected static final VoxelShape WEST_POWERED_SHAPE = Shapes.or(WEST_SHAPE, Block.box(0, 0, 7.99999, 16, 16, 8));
     protected static final VoxelShape EAST_POWERED_SHAPE = Shapes.or(EAST_SHAPE, Block.box(0, 0, 7.99999, 16, 16, 8));
 
-//    public static final MapCodec<FenceAttachedSourceBlock> CODEC = simpleCodec(FenceAttachedSourceBlock::new);
-
-    public FenceAttachedSourceBlock(Properties properties) {
+    public FenceAttachedReceiverBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public Block LaserBlockType() {
-        return LASER_FENCE_BLOCK.get();
     }
 
     @Override
@@ -121,9 +109,4 @@ public class FenceAttachedSourceBlock extends AbstractAttachedSourceBlock{
     public VoxelShape getPoweredEastShape() {
         return EAST_POWERED_SHAPE;
     }
-
-//    @Override
-//    protected MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-//        return CODEC;
-//    }
 }

@@ -1,6 +1,7 @@
 package com.mars.laserbridges;
 
-import com.mars.laserbridges.blocks.ISourceBlock;
+import com.mars.laserbridges.blocks.ILaserGeneratingBlock;
+import com.mars.laserbridges.blocks.source.ISourceBlock;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,11 +34,11 @@ public final class DyeLaserSourceDispenseBehavior implements DispenseBehavior {
 
         if (blockState.getBlock() instanceof ISourceBlock sourceBlock) {
             int col = dye.getId();
-//            if (blockState.getValue(ISourceBlock.COLOR) == col) {
+//            if (blockState.getValue(ILaserGeneratingBlock.COLOR) == col) {
 //                return DispenseResult.failure();
 //            }
 
-            BlockState newBS = blockState.setValue(ISourceBlock.COLOR, col);
+            BlockState newBS = blockState.setValue(ILaserGeneratingBlock.COLOR, col);
             serverLevel.setBlock(blockPos, newBS, Block.UPDATE_ALL);
 
             int redstonePower = serverLevel.getBestNeighborSignal(blockPos);
