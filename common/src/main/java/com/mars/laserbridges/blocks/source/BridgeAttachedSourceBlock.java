@@ -1,39 +1,35 @@
-package com.mars.laserbridges.blocks;
+package com.mars.laserbridges.blocks.source;
 
 import com.mars.laserbridges.Constants;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import static com.mars.laserbridges.ModRegistry.LASER_BRIDGE_BLOCK;
 
-public class BridgeSourceBlock extends AbstractSourceBlock {
+public class BridgeAttachedSourceBlock extends AbstractAttachedSourceBlock{
 
-    protected static final VoxelShape CEILING_X_SHAPE = Shapes.or(Block.box(0, 3, 0, 16, 16, 16), Block.box(5, 1, 0, 11, 3, 16));
-    protected static final VoxelShape CEILING_Z_SHAPE = Shapes.or(Block.box(0, 3, 0, 16, 16, 16), Block.box(0, 1, 5, 16, 3, 11));
+    protected static final VoxelShape CEILING_X_SHAPE = Block.box(5, 14, 0, 11, 16, 16);
+    protected static final VoxelShape CEILING_Z_SHAPE = Block.box(0, 14, 5, 16, 16, 11);
     protected static final VoxelShape CEILING_X_POWERED_SHAPE = Shapes.or(CEILING_X_SHAPE, Constants.CEILING_X_SHAPE);
     protected static final VoxelShape CEILING_Z_POWERED_SHAPE = Shapes.or(CEILING_Z_SHAPE, Constants.CEILING_Z_SHAPE);
 
-    protected static final VoxelShape FLOOR_X_SHAPE = Shapes.or(Block.box(0, 0, 0, 16, 13, 16), Block.box(5, 13, 0, 11, 15, 16));
-    protected static final VoxelShape FLOOR_Z_SHAPE = Shapes.or(Block.box(0, 0, 0, 16, 13, 16), Block.box(0, 13, 5, 16, 15, 11));
+    protected static final VoxelShape FLOOR_X_SHAPE = Block.box(5, 0, 0, 11, 2, 16);
+    protected static final VoxelShape FLOOR_Z_SHAPE = Block.box(0, 0, 5, 16, 2, 11);
     protected static final VoxelShape FLOOR_X_POWERED_SHAPE = Shapes.or(FLOOR_X_SHAPE, Constants.FLOOR_X_SHAPE);
     protected static final VoxelShape FLOOR_Z_POWERED_SHAPE = Shapes.or(FLOOR_Z_SHAPE, Constants.FLOOR_Z_SHAPE);
 
-    protected static final VoxelShape NORTH_SHAPE = Shapes.or(Block.box(0, 0, 3, 16, 16, 16), Block.box(0, 5, 1, 16, 11, 3));
-    protected static final VoxelShape SOUTH_SHAPE = Shapes.or(Block.box(0, 0, 0, 16, 16, 13), Block.box(0, 5, 13, 16, 11, 15));
-    protected static final VoxelShape WEST_SHAPE = Shapes.or(Block.box(3, 0, 0, 16, 16, 16), Block.box(1, 5, 0, 3, 11, 16));
-    protected static final VoxelShape EAST_SHAPE = Shapes.or(Block.box(0, 0, 0, 13, 16, 16), Block.box(13, 5, 0, 15, 11, 16));
+    protected static final VoxelShape NORTH_SHAPE = Block.box(0, 5, 14, 16, 11, 16);
+    protected static final VoxelShape SOUTH_SHAPE = Block.box(0, 5, 0, 16, 11, 2);
+    protected static final VoxelShape WEST_SHAPE = Block.box(14, 5, 0, 16, 11, 16);
+    protected static final VoxelShape EAST_SHAPE = Block.box(0, 5, 0, 2, 11, 16);
 
     protected static final VoxelShape NORTH_POWERED_SHAPE = Shapes.or(NORTH_SHAPE, Constants.NORTH_SHAPE);
     protected static final VoxelShape SOUTH_POWERED_SHAPE = Shapes.or(SOUTH_SHAPE, Constants.SOUTH_SHAPE);
     protected static final VoxelShape WEST_POWERED_SHAPE = Shapes.or(WEST_SHAPE, Constants.WEST_SHAPE);
     protected static final VoxelShape EAST_POWERED_SHAPE = Shapes.or(EAST_SHAPE, Constants.EAST_SHAPE);
 
-//    public static final MapCodec<BridgeSourceBlock> CODEC = simpleCodec(BridgeSourceBlock::new);
-
-    public BridgeSourceBlock(Properties properties) {
+    public BridgeAttachedSourceBlock(Properties properties) {
         super(properties);
     }
 
@@ -121,9 +117,4 @@ public class BridgeSourceBlock extends AbstractSourceBlock {
     public VoxelShape getPoweredEastShape() {
         return EAST_POWERED_SHAPE;
     }
-
-//    @Override
-//    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-//        return CODEC;
-//    }
 }

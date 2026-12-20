@@ -3,9 +3,7 @@ package com.mars.laserbridges;
 import com.google.common.collect.Lists;
 import com.mars.deimos.config.DeimosConfig;
 import com.mars.deimos.datagen.DeimosRecipeGenerator;
-import com.mars.laserbridges.blocks.BridgeSourceBlock;
-import com.mars.laserbridges.blocks.FenceSourceBlock;
-import com.mars.laserbridges.blocks.ISourceBlock;
+import com.mars.laserbridges.blocks.source.ISourceBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -15,7 +13,6 @@ import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -25,7 +22,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 import static com.mars.laserbridges.Constants.*;
-import static com.mars.laserbridges.blocks.ISourceBlock.COLOR;
+import static com.mars.laserbridges.Constants.BRIDGE_ATTACHED_RECEIVER_BLOCK_NAME;
+import static com.mars.laserbridges.Constants.FENCE_ATTACHED_RECEIVER_BLOCK_NAME;
+import static com.mars.laserbridges.blocks.ILaserGeneratingBlock.COLOR;
 
 public class CommonClass {
 
@@ -101,7 +100,20 @@ public class CommonClass {
 
             DeimosRecipeGenerator.createItemConvertorJson(bridgeID, fenceID, 1);
             DeimosRecipeGenerator.createItemConvertorJson(fenceID, bridgeID, 1);
-        });
 
+            String attachedBridgeReceiverID = Identifier.fromNamespaceAndPath(MOD_ID, BRIDGE_ATTACHED_RECEIVER_BLOCK_NAME).toString();
+            String attachedFenceReceiverID = Identifier.fromNamespaceAndPath(MOD_ID, FENCE_ATTACHED_RECEIVER_BLOCK_NAME).toString();
+
+            DeimosRecipeGenerator.createShapedRecipeJson(
+                    Lists.newArrayList("minecraft:iron_ingot", "minecraft:glass", "minecraft:redstone"),
+                    Lists.newArrayList("IGI", "IEI", "III"), attachedBridgeReceiverID);
+
+            DeimosRecipeGenerator.createShapedRecipeJson(
+                    Lists.newArrayList("minecraft:iron_ingot", "minecraft:redstone", "minecraft:glass"),
+                    Lists.newArrayList("III", "IEG", "III"), attachedFenceReceiverID);
+
+            DeimosRecipeGenerator.createItemConvertorJson(attachedBridgeReceiverID, attachedFenceReceiverID, 1);
+            DeimosRecipeGenerator.createItemConvertorJson(attachedFenceReceiverID, attachedBridgeReceiverID, 1);
+        });
     }
 }
