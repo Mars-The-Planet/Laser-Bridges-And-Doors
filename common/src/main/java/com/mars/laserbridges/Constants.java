@@ -14,6 +14,8 @@ public class Constants {
     public static final String LASER_FENCE_BLOCK_NAME = "laser_fence_powered";
     public static final String ON_NAME = "on";
     public static final String OFF_NAME = "off";
+    public static final String BRIDGE_ATTACHED_RECEIVER_BLOCK_NAME = "laser_attached_receiver";
+    public static final String FENCE_ATTACHED_RECEIVER_BLOCK_NAME = "laser_attached_receiver_fence";
     public static int LIGHT = 10;
     public static final String MOD_ID = "laserbridges";
     public static final String MOD_NAME = "Laser Bridges & Doors";

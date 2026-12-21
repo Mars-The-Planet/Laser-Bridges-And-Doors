@@ -1,6 +1,7 @@
-package com.mars.laserbridges.blocks;
+package com.mars.laserbridges.blocks.source;
 
 import com.mars.laserbridges.LaserBridgesConfig;
+import com.mars.laserbridges.blocks.ILaserGeneratingBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -24,11 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import static com.mars.laserbridges.ModRegistry.SOUND_OFF;
 import static com.mars.laserbridges.ModRegistry.SOUND_ON;
 
-public interface ISourceBlock {
-    DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    EnumProperty<AttachFace> FACE = BlockStateProperties.ATTACH_FACE;
-    BooleanProperty POWERED = BlockStateProperties.POWERED;
-    IntegerProperty COLOR = IntegerProperty.create("color", 0, 15);
+public interface ISourceBlock extends ILaserGeneratingBlock {
 
     Block LaserBlockType();
 
