@@ -18,7 +18,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import static com.mars.laserbridges.Constants.MOD_ID;
 import static com.mars.laserbridges.ModRegistry.*;
-import static com.mars.laserbridges.blocks.BridgeSourceBlock.COLOR;
+import static com.mars.laserbridges.blocks.ILaserGeneratingBlock.COLOR;
 
 @Mod(Constants.MOD_ID)
 public class LaserBridges {

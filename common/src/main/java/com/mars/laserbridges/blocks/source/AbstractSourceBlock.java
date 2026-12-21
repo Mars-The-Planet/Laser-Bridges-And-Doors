@@ -1,5 +1,6 @@
-package com.mars.laserbridges.blocks;
+package com.mars.laserbridges.blocks.source;
 
+import com.mars.laserbridges.blocks.ILaserGeneratingBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -46,7 +47,7 @@ public abstract class AbstractSourceBlock extends HorizontalDirectionalBlock imp
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ISourceBlock.FACING, ISourceBlock.FACE, ISourceBlock.POWERED, ISourceBlock.COLOR);
+        builder.add(ISourceBlock.FACING, ISourceBlock.FACE, ISourceBlock.POWERED, ILaserGeneratingBlock.COLOR);
     }
 
     public abstract Block LaserBlockType();

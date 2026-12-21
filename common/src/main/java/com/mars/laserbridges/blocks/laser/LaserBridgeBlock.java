@@ -1,7 +1,6 @@
-package com.mars.laserbridges.blocks;
+package com.mars.laserbridges.blocks.laser;
 
 import com.mars.laserbridges.Constants;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class LaserBridgeBlock extends AbstractLaserBlock {
