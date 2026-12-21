@@ -14,7 +14,7 @@ import net.minecraft.world.item.DyeColor;
 
 import static com.mars.laserbridges.Constants.MOD_ID;
 import static com.mars.laserbridges.ModRegistry.*;
-import static com.mars.laserbridges.blocks.ISourceBlock.COLOR;
+import static com.mars.laserbridges.blocks.ILaserGeneratingBlock.COLOR;
 
 public class LaserBridges implements ModInitializer, ClientModInitializer {
 
@@ -31,6 +31,8 @@ public class LaserBridges implements ModInitializer, ClientModInitializer {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(entries -> entries.accept(FENCE_ATTACHED_SOURCE_BLOCK.get()));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(entries -> entries.accept(BRIDGE_SOURCE_BLOCK.get()));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(entries -> entries.accept(FENCE_SOURCE_BLOCK.get()));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(entries -> entries.accept(BRIDGE_ATTACHED_RECEIVER_BLOCK.get()));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(entries -> entries.accept(FENCE_ATTACHED_RECEIVER_BLOCK.get()));
     }
 
     @Override

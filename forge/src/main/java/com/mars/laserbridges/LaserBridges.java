@@ -1,7 +1,5 @@
 package com.mars.laserbridges;
 
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -14,14 +12,13 @@ import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import static com.mars.laserbridges.Constants.MOD_ID;
 import static com.mars.laserbridges.ModRegistry.*;
-import static com.mars.laserbridges.blocks.BridgeSourceBlock.COLOR;
+import static com.mars.laserbridges.blocks.ILaserGeneratingBlock.COLOR;
 
 @Mod(Constants.MOD_ID)
 public class LaserBridges {
@@ -61,6 +58,8 @@ public class LaserBridges {
             event.accept(FENCE_ATTACHED_SOURCE_BLOCK_ITEM.get());
             event.accept(BRIDGE_SOURCE_BLOCK.get());
             event.accept(FENCE_SOURCE_BLOCK.get());
+            event.accept(BRIDGE_ATTACHED_RECEIVER_BLOCK.get());
+            event.accept(FENCE_ATTACHED_RECEIVER_BLOCK.get());
         }
     }
 }
