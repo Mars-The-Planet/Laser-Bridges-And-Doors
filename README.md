@@ -17,12 +17,19 @@
 <p>&nbsp;</p>
 <center><p style="text-align: center;"><img src="https://media.forgecdn.net/attachments/1852/393/2026-08-08_16-17-46-png.png" alt=""/>
 <br>Use full block laser sources to construct more complicated redstone contraptions.</p></center>
+
+<p>&nbsp;</p>
+
+<center><p style="text-align: center;"><img src="https://media.forgecdn.net/attachments/2490/612/2026-12-25_15-50-54-png.png" alt=""/>
+<br>You can use laser receivers to detect if it made a connection with a laser beam or just to make the endings of lasers on sides of blocks prettier.</p></center>
 <p>&nbsp;</p>
 
 <center><p style="text-align: center;"><img src="https://i.imgur.com/VX4VIHg.png" alt=""/></p>
 <p style="text-align: center;"><img src="https://media.forgecdn.net/attachments/1852/396/1xsexsvjxw-png.png" alt="" width="411"/> <img src="https://media.forgecdn.net/attachments/1852/394/xbq3q4qbvp-png.png" alt="" width="411"/>
 <p style="text-align: center;"><img src="https://i.imgur.com/9qpoRLo.png" alt="" width="411"/> <img src="https://i.imgur.com/yZ8J54O.png" alt="" width="411"/>
 <p style="text-align: center;"><img src="https://media.forgecdn.net/attachments/1852/397/discord_b3l0lu5mlp-png.png" alt="" width="411"/> <img src="https://media.forgecdn.net/attachments/1852/395/wa4i79lz8z-png.png" alt="" width="411"/>
+<p style="text-align: center;"><img src="https://media.forgecdn.net/attachments/2490/613/ujceefb04r-png.png" alt="" width="411"/> <img src="https://media.forgecdn.net/attachments/2490/614/vfyy7ijp3c-png.png" alt="" width="411"/>
+<p style="text-align: center;"><img src="https://media.forgecdn.net/attachments/2490/615/8wmmk6itkh-png.png" alt="" width="411"/> <img src="https://media.forgecdn.net/attachments/2490/616/discord_7ibzdsmk8i-png.png" alt="" width="411"/>
 <br>To craft a Laser Source Block, place a Glass Block and 7 Iron Ingots around an End Crystal in the crafting grid. You can craft a Laser Fence Source Block by placing a Laser Source Block in the crafting grid, and this conversion works both ways.</p></center>
 <details>
 <summary><strong>Configuration</strong></summary>
